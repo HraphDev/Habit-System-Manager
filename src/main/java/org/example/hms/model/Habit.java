@@ -7,7 +7,6 @@ public class Habit {
     private int id;
     private String title;
     private String description;
-    private Frequency frequency; // Enum: DAILY, WEEKLY, MONTHLY
     private double progress;
     private HabitCategory category;
     private List<MicroAction> microActions = new ArrayList<>();
@@ -15,15 +14,13 @@ public class Habit {
     private List<Reward> rewards = new ArrayList<>();
     private User user;
 
-    public Habit(String title, String description, Frequency frequency, User user, HabitCategory category) {
+    public Habit(String title, String description,  User user, HabitCategory category) {
         this.title = title;
         this.description = description;
-        this.frequency = frequency;
         this.user = user;
         this.category = category;
     }
 
-    // Getters et Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
@@ -33,8 +30,7 @@ public class Habit {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public Frequency getFrequency() { return frequency; }
-    public void setFrequency(Frequency frequency) { this.frequency = frequency; }
+
 
     public double getProgress() { return progress; }
     public void setProgress(double progress) { this.progress = progress; }
@@ -47,7 +43,6 @@ public class Habit {
     public List<Reward> getRewards() { return rewards; }
     public User getUser() { return user; }
 
-    // Méthodes
     public void addMicroAction(MicroAction action) { microActions.add(action); }
     public double calculateProgress() {
         if (microActions.isEmpty()) return 0;

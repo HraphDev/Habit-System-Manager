@@ -1,0 +1,3 @@
+views service dao controller .. login / register / logout
+
+pour la semaine prochaine
